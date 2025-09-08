@@ -21,6 +21,7 @@ defmodule ScrollTestWeb.InvoiceLive.Index do
         rows={@streams.invoices}
         row_click={fn {_id, invoice} -> JS.navigate(~p"/invoices/#{invoice}") end}
       >
+        <:col :let={{_id, invoice}} label="Reference">{invoice.id}</:col>
         <:col :let={{_id, invoice}} label="Filename">{invoice.filename}</:col>
         <:col :let={{_id, invoice}} label="Status">{invoice.status}</:col>
         <:action :let={{_id, invoice}}>
