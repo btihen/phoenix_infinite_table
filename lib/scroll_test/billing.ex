@@ -17,8 +17,43 @@ defmodule ScrollTest.Billing do
       [%Invoice{}, ...]
 
   """
+  def list_invoices(offset: offset, limit: limit) do
+    IO.inspect({offset, limit}, label: "Listing invoices with offset/limit")
+
+    Invoice
+    |> order_by([i], desc: i.inserted_at)
+    |> offset(^offset)
+    |> limit(^limit)
+    |> Repo.all()
+  end
+
   def list_invoices do
     Repo.all(Invoice)
+  end
+
+  @doc """
+  Returns a paginated list of invoices.
+
+  ## Examples
+
+      iex> paginated_invoices(offset: 0, limit: 10)
+      [%Invoice{}, ...]
+
+      iex> page_invoices(offset: 10, limit: 5)
+      [%Invoice{}, ...]
+
+  """
+  def paginated_invoices(opts \\ []) do
+    IO.inspect(opts, label: "paginated_invoices")
+
+    offset = Keyword.get(opts, :offset, 0)
+    limit = Keyword.get(opts, :limit, 20)
+
+    from(i in Invoice)
+    |> offset(^offset)
+    |> limit(^limit)
+    |> order_by([i], desc: i.id, desc: i.inserted_at)
+    |> Repo.all()
   end
 
   @doc """

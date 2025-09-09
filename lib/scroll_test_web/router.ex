@@ -22,6 +22,10 @@ defmodule ScrollTestWeb.Router do
     live "/invoices/:id", InvoiceLive.Show, :show
     live "/invoices/:id/edit", InvoiceLive.Form, :edit
 
+    live "/infinite", InfiniteLive.Index, :index
+    live "/table", TableLive.Index, :index
+    # live "/broken_table", BrokenTableLive.Index, :index
+
     get "/", PageController, :home
   end
 

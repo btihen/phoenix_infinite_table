@@ -302,6 +302,16 @@ defmodule ScrollTestWeb.CoreComponents do
     """
   end
 
+  # def invoice_card(assigns) do
+  #   ~H"""
+  #   <div class="border rounded-lg p-4 mb-4 shadow-sm bg-white">
+  #     <div class="font-bold text-lg">Invoice ##{assigns.invoice.id}</div>
+  #     <div class="text-gray-700">Filename: <span class="font-mono"><%= assigns.invoice.filename %></span></div>
+  #     <div class="text-gray-500 text-sm">Created: <%= assigns.invoice.created_date %></div>
+  #   </div>
+  #   """
+  # end
+
   @doc """
   Renders a table with generic styling.
 
